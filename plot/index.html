@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAE Architects — রাজশাহী প্লট ও BNBC 2020 খরচ ক্যালকুলেটর</title>
+  <meta name="description" content="রাজশাহীতে আপনার জমির মাপ (শতাংশ/কাঠা) ও সামনের রাস্তার প্রস্থ অনুযায়ী BNBC 2020 সর্বোচ্চ তলা এবং ফাউন্ডেশন ও প্রতি তলার আনুমানিক খরচ জানুন — WAE Architects।" />
+  <meta property="og:title" content="WAE Architects — রাজশাহী প্লট ও নির্মাণ খরচ ক্যালকুলেটর" />
+  <meta property="og:description" content="৩০ সেকেন্ডে জানুন BNBC 2020 অনুযায়ী কয় তলা বাড়ি হবে এবং ২০২৬ সালে ফাউন্ডেশন ও প্রতি তলার আনুমানিক খরচ।" />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+  <div class="max-w-lg mx-auto px-3.5 py-4 space-y-4">
+
+    <!-- Branded Top Header -->
+    <header class="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+      <a href="https://wae.qd.je" target="_blank" rel="noopener" class="flex items-center gap-3">
+        <img src="wae-logo-white.png" alt="WAE Architects" class="h-8 w-auto object-contain" />
+      </a>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-700 bg-slate-950 p-0.5 text-xs">
+          <button type="button" onclick="setLang('bn')" id="btn-lang-bn" class="px-2.5 py-1 rounded-md font-medium transition">বাংলা</button>
+          <button type="button" onclick="setLang('en')" id="btn-lang-en" class="px-2.5 py-1 rounded-md font-medium transition">EN</button>
+        </div>
+        <a href="tel:+8801844939101" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-xs font-semibold hover:border-teal-500 transition">
+          📞 কল
+        </a>
+      </div>
+    </header>
+
+    <!-- ==================== FORM SCREEN ==================== -->
+    <main id="screen-form" class="space-y-3.5">
+      <div class="px-1">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-950/80 border border-teal-700/70 text-teal-300 text-xs font-medium">
+          <span>BNBC 2020 • Rajshahi</span>
+        </div>
+        <h1 class="text-xl font-bold mt-1.5 leading-snug text-white" id="form-title"></h1>
+        <p class="text-xs text-slate-400 mt-1" id="form-subtitle"></p>
+      </div>
+
+      <!-- 1. Land Area & Unit -->
+      <section class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md space-y-2.5">
+        <label class="block text-xs font-bold text-slate-200" id="lbl-area"></label>
+        <div class="flex gap-2">
+          <input id="inp-area" type="number" min="0.5" step="0.1" value="3" oninput="recalc()" class="w-24 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <div class="flex-1 grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+            <button type="button" onclick="setUnit('katha')" id="unit-katha" class="py-1.5 rounded-lg font-semibold transition">কাঠা</button>
+            <button type="button" onclick="setUnit('shotangsho')" id="unit-shotangsho" class="py-1.5 rounded-lg font-semibold transition">শতাংশ</button>
+            <button type="button" onclick="setUnit('sqft')" id="unit-sqft" class="py-1.5 rounded-lg font-semibold transition">sq ft</button>
+          </div>
+        </div>
+        <div id="live-conversion" class="text-xs px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 flex flex-wrap gap-x-2.5 gap-y-1"></div>
+
+        <!-- Optional Width x Depth -->
+        <div class="pt-2 border-t border-slate-800">
+          <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
+            <input type="checkbox" id="chk-lw" onchange="toggleLW()" class="accent-teal-500 w-3.5 h-3.5" />
+            <span id="lbl-lw-toggle"></span>
+          </label>
+          <div id="lw-inputs" class="hidden grid grid-cols-2 gap-2 mt-2">
+            <div>
+              <span class="text-xs text-slate-400">সামনের চওড়া / Width (ft)</span>
+              <input id="inp-wid" type="number" value="40" oninput="recalc()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm font-medium" />
+            </div>
+            <div>
+              <span class="text-xs text-slate-400">ভেতরের লম্বা / Depth (ft)</span>
+              <input id="inp-len" type="number" value="54" oninput="recalc()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm font-medium" />
+            </div>
+          </div>
+          <div id="lw-warning" class="hidden mt-2 text-xs px-3 py-2 rounded-xl border border-amber-500/60 bg-amber-950/40 text-amber-200"></div>
+        </div>
+      </section>
+
+      <!-- 2. Exact Front Road Width -->
+      <section class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-xs font-bold text-slate-200" id="lbl-road"></label>
+          <div class="inline-flex rounded-lg border border-slate-700 bg-slate-950 p-0.5 text-xs">
+            <button type="button" onclick="setRoadUnit('ft')" id="runit-ft" class="px-2 py-0.5 rounded font-semibold">ft</button>
+            <button type="button" onclick="setRoadUnit('m')" id="runit-m" class="px-2 py-0.5 rounded font-semibold">m</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="inp-road" type="number" min="1" step="0.5" value="20" oninput="recalc()" class="w-24 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <div class="flex-1 flex flex-wrap gap-1.5 text-xs">
+            <button type="button" onclick="quickRoad(6)" class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-950 text-slate-200 hover:border-teal-500">6 ft</button>
+            <button type="button" onclick="quickRoad(10)" class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-950 text-slate-200 hover:border-teal-500">10 ft</button>
+            <button type="button" onclick="quickRoad(12)" class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-950 text-slate-200 hover:border-teal-500">12 ft</button>
+            <button type="button" onclick="quickRoad(16)" class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-950 text-slate-200 hover:border-teal-500">16 ft</button>
+            <button type="button" onclick="quickRoad(20)" class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-950 text-slate-200 hover:border-teal-500">20 ft</button>
+            <button type="button" onclick="quickRoad(30)" class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-950 text-slate-200 hover:border-teal-500">30 ft</button>
+          </div>
+        </div>
+
+        <div id="road-access-alert" class="hidden p-3 rounded-xl border text-xs leading-relaxed"></div>
+
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400" id="lbl-bnbc-live"></span>
+            <span class="font-bold text-teal-400 text-right" id="live-bnbc-cap">—</span>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-slate-400 mb-1">
+              <span id="lbl-extra-setback"></span>
+              <span class="font-mono font-semibold text-slate-100" id="extra-setback-val">+0 ft</span>
+            </div>
+            <input id="inp-extra-setback" type="range" min="0" max="12" step="1" value="0" oninput="recalc()" class="w-full accent-teal-500 cursor-pointer" />
+            <div class="text-xs text-slate-500 mt-0.5" id="live-setback-note"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Soil / Area Zone -->
+      <section class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md space-y-2">
+        <label class="block text-xs font-bold text-slate-200" id="lbl-soil"></label>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button type="button" onclick="setSoil('redclay')" data-soil="redclay" class="p-2.5 rounded-xl border text-center transition">
+            <div class="font-semibold" id="soil-1-t"></div>
+            <div class="text-slate-400 mt-0.5" id="soil-1-s"></div>
+          </button>
+          <button type="button" onclick="setSoil('lowland')" data-soil="lowland" class="p-2.5 rounded-xl border text-center transition">
+            <div class="font-semibold" id="soil-2-t"></div>
+            <div class="text-slate-400 mt-0.5" id="soil-2-s"></div>
+          </button>
+          <button type="button" onclick="setSoil('unsure')" data-soil="unsure" class="p-2.5 rounded-xl border text-center transition">
+            <div class="font-semibold" id="soil-3-t"></div>
+            <div class="text-slate-400 mt-0.5" id="soil-3-s"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Future Floors, Build Now, Finish Tiers -->
+      <section class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5" id="lbl-floors"></label>
+          <div class="grid grid-cols-4 gap-1.5 text-xs">
+            <button type="button" onclick="setFloors('2')" data-floors="2" class="py-2 rounded-xl border font-medium">1–2 তলা</button>
+            <button type="button" onclick="setFloors('4')" data-floors="4" class="py-2 rounded-xl border font-medium">3–4 তলা</button>
+            <button type="button" onclick="setFloors('6')" data-floors="6" class="py-2 rounded-xl border font-medium">5–6+ তলা</button>
+            <button type="button" onclick="setFloors('max')" data-floors="max" class="py-2 rounded-xl border font-medium" id="fl-max"></button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5" id="lbl-build-now"></label>
+          <div class="grid grid-cols-3 gap-1.5 text-xs">
+            <button type="button" onclick="setBuildNow('1')" data-buildnow="1" class="py-2 rounded-xl border font-medium" id="bn-1"></button>
+            <button type="button" onclick="setBuildNow('2')" data-buildnow="2" class="py-2 rounded-xl border font-medium" id="bn-2"></button>
+            <button type="button" onclick="setBuildNow('all')" data-buildnow="all" class="py-2 rounded-xl border font-medium" id="bn-all"></button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5" id="lbl-finish"></label>
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            <button type="button" onclick="setFinish('grey')" data-finish="grey" class="p-2.5 rounded-xl border text-left col-span-2">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold" id="fin-0-t"></span>
+                <span class="text-teal-400 font-bold">৳1,000–1,200/sf</span>
+              </div>
+              <div class="text-slate-400 mt-0.5" id="fin-0-s"></div>
+            </button>
+            <button type="button" onclick="setFinish('basic')" data-finish="basic" class="p-2.5 rounded-xl border text-left">
+              <div class="font-semibold" id="fin-1-t"></div>
+              <div class="text-slate-400">৳1,800–2,200/sf</div>
+            </button>
+            <button type="button" onclick="setFinish('standard')" data-finish="standard" class="p-2.5 rounded-xl border text-left">
+              <div class="font-semibold" id="fin-2-t"></div>
+              <div class="text-slate-400">৳2,250–2,650/sf</div>
+            </button>
+            <button type="button" onclick="setFinish('mid')" data-finish="mid" class="p-2.5 rounded-xl border text-left">
+              <div class="font-semibold" id="fin-3-t"></div>
+              <div class="text-slate-400">৳2,700–3,100/sf</div>
+            </button>
+            <button type="button" onclick="setFinish('premium')" data-finish="premium" class="p-2.5 rounded-xl border text-left">
+              <div class="font-semibold" id="fin-4-t"></div>
+              <div class="text-slate-400">৳3,200–3,900+/sf</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800 text-xs">
+          <button type="button" onclick="toggleManage()" id="btn-manage" class="p-2.5 rounded-xl border border-teal-500/70 bg-teal-950/40 text-left">
+            <div class="text-slate-400" id="lbl-manage-top"></div>
+            <div class="font-semibold text-slate-100 mt-0.5" id="lbl-manage-val"></div>
+          </button>
+          <button type="button" onclick="toggleRoof()" id="btn-roof" class="p-2.5 rounded-xl border text-left">
+            <div class="text-slate-400" id="lbl-roof-top"></div>
+            <div class="font-semibold mt-0.5" id="lbl-roof-val"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Mandatory Gate to Unlock Report -->
+      <section class="p-4 rounded-2xl bg-slate-900 border-2 border-teal-500 shadow-lg space-y-2.5">
+        <div>
+          <div class="text-sm font-bold text-white" id="lbl-gate-title"></div>
+          <div class="text-xs text-slate-400 mt-0.5" id="lbl-gate-sub"></div>
+        </div>
+        <div class="space-y-2">
+          <input id="lead-name" type="text" required oninput="clearFieldError('lead-name'); updatePayload()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="lead-phone" type="tel" required oninput="clearFieldError('lead-phone'); updatePayload()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="lead-mouza" type="text" required oninput="clearFieldError('lead-mouza'); updatePayload()" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div id="page1-error-msg" class="hidden p-2.5 rounded-xl bg-red-950/60 border border-red-500/70 text-xs text-red-200 font-medium"></div>
+        <button type="button" onclick="unlockReport()" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow transition cursor-pointer" id="btn-see-result"></button>
+        <div class="text-center text-xs text-slate-500">🔒 আপনার তথ্য নিরাপদ • WAE Architects • wae.qd.je</div>
+      </section>
+    </main>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <section id="screen-result" class="hidden space-y-4">
+      <div class="flex items-center justify-between px-1">
+        <button type="button" onclick="goScreen('form')" class="text-xs font-medium text-slate-400 hover:text-white cursor-pointer" id="btn-edit-inputs"></button>
+        <span class="text-xs font-semibold text-emerald-400" id="res-ready-badge"></span>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg space-y-3">
+        <div class="flex items-center justify-between pb-2.5 border-b border-slate-800">
+          <img src="wae-logo-white.png" alt="WAE Architects" class="h-5 w-auto object-contain" />
+          <span class="text-xs text-slate-400">WAE Architects • Rajshahi</span>
+        </div>
+
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-400" id="res-plot-lbl"></div>
+            <div class="text-base font-bold text-white" id="res-plot-headline"></div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 text-xs font-semibold shrink-0" id="res-road-badge"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-xs text-slate-400" id="res-floor-lbl"></div>
+            <div class="text-base font-bold text-white mt-0.5" id="res-floors-val"></div>
+            <div class="text-xs text-slate-400 mt-0.5" id="res-footprint-val"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-teal-950/60 border border-teal-700/70">
+            <div class="text-xs text-teal-200/80" id="res-cost-lbl"></div>
+            <div class="text-base font-bold text-teal-300 mt-0.5" id="res-cost-val"></div>
+            <div class="text-xs text-teal-200/70 mt-0.5" id="res-cost-sub"></div>
+          </div>
+        </div>
+
+        <!-- Phased Floor-by-Floor Cost Breakdown -->
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 text-xs" id="res-phased-box"></div>
+
+        <!-- BNBC 2020 Compliance Snapshot -->
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1 text-xs" id="res-bnbc-box"></div>
+
+        <!-- Dynamic Alerts -->
+        <div class="space-y-1.5" id="res-alerts"></div>
+      </div>
+
+      <!-- Consultation / WhatsApp Box -->
+      <div class="p-4 rounded-2xl bg-slate-900 border-2 border-teal-500 shadow-lg space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold text-white" id="qry-title"></div>
+            <div class="text-xs text-slate-400 mt-0.5" id="qry-sub"></div>
+          </div>
+          <img src="wae-logo-white.png" alt="WAE Architects" class="h-5 w-auto object-contain shrink-0 mt-0.5" />
+        </div>
+
+        <div class="space-y-1.5 text-xs text-slate-200" id="qry-checks">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" value="RDA (RMDP 2022–2041) অনুযায়ী সঠিক FAR ও সাইড/পেছনের সেটব্যাক যাচাই" checked onchange="updatePayload()" class="mt-0.5 accent-teal-500" />
+            <span id="q-1"></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" value="এখন ২ তলা করে ভবিষ্যতে বেশি তলার BNBC Zone-1 ফাউন্ডেশন" onchange="updatePayload()" class="mt-0.5 accent-teal-500" />
+            <span id="q-2"></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" value="মাটি পরীক্ষা (Soil Test / SPT) ও পাইলিং পরামর্শ" onchange="updatePayload()" class="mt-0.5 accent-teal-500" />
+            <span id="q-3"></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" value="আইটেম-ভিত্তিক BOQ (রড, সিমেন্ট, ইট, লেবার) ও RDA/RCC ফি" onchange="updatePayload()" class="mt-0.5 accent-teal-500" />
+            <span id="q-4"></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" value="দলিলের শতাংশ ও বাস্তব জমির মাপে গরমিল / ডিজিটাল সার্ভে" onchange="updatePayload()" class="mt-0.5 accent-teal-500" />
+            <span id="q-5"></span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1" id="lbl-note-box"></label>
+          <textarea id="lead-note" rows="2" oninput="updatePayload()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+        </div>
+
+        <div id="res-contact-summary" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"></div>
+
+        <a id="btn-submit-query" href="#" target="_blank" rel="noopener" onclick="submitQuery()" class="block w-full text-center py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow transition"></a>
+
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span id="toast-title" class="text-emerald-400 font-medium"></span>
+          <button type="button" onclick="copyLeadMessage()" class="underline hover:text-white cursor-pointer ml-auto">
+            মেসেজ কপি করুন
+          </button>
+        </div>
+
+        <a href="https://wae.qd.je" target="_blank" rel="noopener" class="block w-full text-center py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-700 hover:border-teal-500 text-xs font-medium text-slate-200 transition">
+          🌐 আমাদের প্রজেক্ট ও পোর্টফোলিও দেখুন: <span class="font-bold text-teal-400">wae.qd.je →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="pt-2 pb-4 text-center text-xs text-slate-500">
+      <a href="https://wae.qd.je" target="_blank" rel="noopener" class="hover:text-slate-300 hover:underline">WAE Architects • wae.qd.je</a>
+      <span> • </span>
+      <a href="tel:+8801844939101" class="font-semibold text-slate-300 hover:underline">+880 1844-939101</a>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.min.js"></script>
+</body>
+</html>
