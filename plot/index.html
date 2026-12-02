@@ -1,33 +1,89 @@
+
 <!DOCTYPE html>
-<html lang="bn" class="dark">
+<html lang="bn" class="dark" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WAE Architects — রাজশাহী প্লট ও BNBC 2020 নির্মাণ ব্যয় পরিকল্পক</title>
+
+  <!-- Prevent automatic translation -->
+  <meta name="google" content="notranslate" />
+  <meta name="robots" content="notranslate" />
+
+  <title>WAE Architects — রাজশাহী প্লট বিশ্লেষণ ও নির্মাণ ব্যয় পরিকল্পক</title>
+
   <meta name="description" content="রাজশাহীতে আপনার জমির মাপ (শতাংশ/কাঠা) ও সামনের রাস্তার প্রস্থ অনুযায়ী BNBC 2020 সর্বোচ্চ তলা এবং ফাউন্ডেশন ও প্রতি তলার আনুমানিক খরচ জানুন — WAE Architects।" />
-  <meta property="og:title" content="WAE Architects — রাজশাহী প্লট ও নির্মাণ খরচ ক্যালকুলেটর" />
-  <meta property="og:description" content="৩০ সেকেন্ডে জানুন BNBC 2020 অনুযায়ী কয় তলা বাড়ি হবে এবং ২০২৬ সালে ফাউন্ডেশন ও প্রতি তলার আনুমানিক খরচ।" />
+
+  <meta property="og:title" content="WAE Architects — রাজশাহী প্লট বিশ্লেষণ ও নির্মাণ ব্যয় পরিকল্পক" />
+
+  <meta property="og:description" content="BNBC 2020 অনুযায়ী প্লট বিশ্লেষণ, ভবনের সম্ভাব্য তলা এবং নির্মাণ ব্যয়ের প্রাথমিক হিসাব।" />
+
   <meta property="og:type" content="website" />
+
+  <meta name="theme-color" content="#020617" />
+
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+
   <div class="max-w-lg mx-auto px-3.5 py-4 space-y-4">
 
     <!-- Branded Top Header -->
-    <header class="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between gap-3">
-      <a href="https://wae.qd.je" target="_blank" rel="noopener" class="flex items-center gap-3">
-        <img src="wae-logo-white.png" alt="WAE Architects" class="h-8 w-auto object-contain" />
+    <header
+      translate="no"
+      class="notranslate bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between gap-3 relative z-50"
+    >
+
+      <a
+        href="https://wae.qd.je"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="notranslate flex items-center gap-3 shrink-0"
+      >
+        <img
+          src="wae-logo-white.png"
+          alt="WAE Architects"
+          translate="no"
+          class="notranslate h-8 w-auto object-contain"
+        />
       </a>
-      <div class="flex items-center gap-2">
-        <div class="inline-flex rounded-lg border border-slate-700 bg-slate-950 p-0.5 text-xs">
-          <button type="button" onclick="setLang('bn')" id="btn-lang-bn" class="px-2.5 py-1 rounded-md font-medium transition">বাংলা</button>
-          <button type="button" onclick="setLang('en')" id="btn-lang-en" class="px-2.5 py-1 rounded-md font-medium transition">EN</button>
+
+      <div class="flex items-center gap-2 shrink-0">
+
+        <!-- Language Switcher -->
+        <div class="notranslate inline-flex rounded-lg border border-slate-700 bg-slate-950 p-0.5 text-xs">
+
+          <button
+            type="button"
+            onclick="setLang('bn')"
+            id="btn-lang-bn"
+            class="px-2.5 py-1 rounded-md font-medium transition"
+          >
+            বাংলা
+          </button>
+
+          <button
+            type="button"
+            onclick="setLang('en')"
+            id="btn-lang-en"
+            class="px-2.5 py-1 rounded-md font-medium transition"
+          >
+            EN
+          </button>
+
         </div>
-        <a href="tel:+8801844939101" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-xs font-semibold hover:border-teal-500 transition">
+
+        <!-- Contact Button -->
+        <a
+          href="tel:+8801844939101"
+          class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-xs font-semibold hover:border-teal-500 transition whitespace-nowrap"
+        >
           📞 কল
         </a>
+
       </div>
     </header>
+
 
     <!-- ==================== FORM SCREEN ==================== -->
     <main id="screen-form" class="space-y-3.5">
